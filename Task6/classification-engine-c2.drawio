@@ -1,0 +1,260 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.2.9 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.2.9">
+  <diagram name="Классификация данных (C2)" id="classification-c2">
+    <mxGraphModel dx="2066" dy="2239" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys-boundary" parent="1" style="rounded=1;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=none;strokeColor=#666666;fontColor=#333333;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;rotatable=0;perimeter=rectanglePerimeter;noLabel=0;labelPadding=0;allowArrows=0;connectable=0;expand=0;recursiveResize=0;editable=1;pointerEvents=0;absoluteArcSize=1;" value="&lt;font style=&quot;font-size: 16px&quot;&gt;&lt;b&gt;&lt;div style=&quot;text-align: left&quot;&gt;МЕДИКАМЕНТЕ&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div style=&quot;text-align: left&quot;&gt;[Data Classification Engine — C2]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="1200" width="1300" x="50" y="-160" as="geometry" />
+        </mxCell>
+        <mxCell id="engine-boundary" parent="1" style="rounded=0;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=#E8EAF6;strokeColor=#3F51B5;fontColor=#1A237E;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;rotatable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Classification Engine&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Движок классификации — пакетная предзагрузка]" vertex="1">
+          <mxGeometry height="400" width="780" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="storage-boundary" parent="1" style="rounded=0;fontSize=11;whiteSpace=wrap;html=1;dashed=1;arcSize=20;fillColor=#FFF3E0;strokeColor=#FF9800;fontColor=#E65100;labelBackgroundColor=none;align=left;verticalAlign=bottom;labelBorderColor=none;spacingTop=0;spacing=10;dashPattern=8 4;rotatable=0;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" value="&lt;font style=&quot;font-size: 14px&quot;&gt;&lt;b&gt;Analytical Storage (Layered)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Хранилище с послойной организацией данных]" vertex="1">
+          <mxGeometry height="540" width="430" x="900" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-schema-infer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5C6BC0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#3949AB;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Schema Inference&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Container: Spark/Arrow]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Автоопределение структуры, типов полей, профилирование данных&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="110" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-regex" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5C6BC0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#3949AB;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Regex/Heuristic Classifier&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Container: Spark UDF]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Детерминированные правила: ФИО, ИНН, СНИЛС, диагнозы, суммы&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="370" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-ml-class" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5C6BC0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#3949AB;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;ML/NLP Classifier&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Container: Python/MLflow]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Нейросетевая разметка неструктурированных данных (текст заключений, сканы)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="620" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-rules-engine" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5C6BC0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#3949AB;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Rules Engine&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Container: Drools/OpenPolicyAgent]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Конфигурируемые политики: K0→K3, маршрутизация по слоям, действия по умолчанию&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="110" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-class-meta" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5C6BC0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#3949AB;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Classification Metadata&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Container: PostgreSQL]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Реестр классификаций, история разметки, словари паттернов, confidence score&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="370" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-pdp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#5C6BC0;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#3949AB;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Policy Decision Point&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Container: OPA/PDP]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Принятие решений: reject / mask / route-to-zone / quarantine&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="620" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="src-kafka" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Kafka Events&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Внешняя система]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;События: запись к врачу, оплата, анализы (структуры изменяются)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="110" y="-110" as="geometry" />
+        </mxCell>
+        <mxCell id="src-1c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;1C Adapters&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Внешняя система]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Бухгалтерия, Торговля и склад (через API-адаптер, mTLS)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="370" y="-110" as="geometry" />
+        </mxCell>
+        <mxCell id="src-lab" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C8496;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#736782;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Внешняя лаборатория&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Внешняя система]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Результаты анализов (неразмеченные, структура API изменяется)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="220" x="620" y="-110" as="geometry" />
+        </mxCell>
+        <mxCell id="layer-raw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#BF360C;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;L0: Raw Zone&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[MinIO / Kafka]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Сырые неразмеченные данные (landing). AES-256-SSE. Retention: 7d.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="330" x="950" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="layer-classified" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#BF360C;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;L1: Classified Zone&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[MinIO (tagged buckets)]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Тегированные K0/K1/K2/K3. Партиционирование по sensitivity_level. Аудит доступа.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="330" x="950" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="layer-anon" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#BF360C;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;L2: Anonymized Zone&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[MinIO + Spark ETL]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;k-anonymity (k≥5), differential privacy (ε≤1), псевдонимизация. Для BI/ML.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="330" x="950" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="layer-analytics" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E65100;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#BF360C;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;L3: Analytics Serving&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[ClickHouse + Superset]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Витарина данных. BI-дашборды. ABC-анализ. Доступ через RBAC.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="330" x="950" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-tagging" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B5E20;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Сервис тегирования&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Существующий]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Теги K0–K3, Data Catalog (DataHub)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="110" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-audit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B5E20;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Сервис аудита&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Существующий]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Журнал: кто/когда менял класс. SIEM-алерты.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="340" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-masking" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B5E20;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Сервис обезличивания&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Существующий]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;k-anonymity, diff. privacy, токенизация&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="570" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="svc-vault" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2E7D32;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#1B5E20;" value="&lt;font style=&quot;font-size: 12px&quot;&gt;&lt;b&gt;Vault KMS&lt;/b&gt;&lt;/font&gt;&lt;br&gt;[Существующий]&lt;br&gt;&lt;font style=&quot;font-size: 9px&quot; color=&quot;#666&quot;&gt;Ключи шифрования слоёв L0–L3&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="200" x="800" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-kafka-schema" edge="1" parent="1" source="src-kafka" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;endSize=10;startSize=10;" target="svc-schema-infer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-kafka-schema-lbl" connectable="0" parent="rel-kafka-schema" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];" value="batch events" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-1c-schema" edge="1" parent="1" source="src-1c" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;endSize=10;startSize=10;" target="svc-schema-infer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-1c-schema-lbl" connectable="0" parent="rel-1c-schema" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];" value="API batch" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-lab-schema" edge="1" parent="1" source="src-lab" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#828282;elbow=vertical;endSize=10;startSize=10;" target="svc-schema-infer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-lab-schema-lbl" connectable="0" parent="rel-lab-schema" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];" value="API batch" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-schema-regex" edge="1" parent="1" source="svc-schema-infer" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#3949AB;elbow=vertical;endSize=10;startSize=10;" target="svc-regex">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-schema-regex-lbl" connectable="0" parent="rel-schema-regex" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="profiled schema" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint x="24" y="-49" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-schema-ml" edge="1" parent="1" source="svc-schema-infer" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#3949AB;elbow=vertical;endSize=10;startSize=10;edgeStyle=orthogonalEdgeStyle;" target="svc-ml-class">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="120" />
+              <mxPoint x="730" y="120" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-schema-ml-lbl" connectable="0" parent="rel-schema-ml" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="unstructured text" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-regex-rules" edge="1" parent="1" source="svc-regex" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#3949AB;elbow=vertical;endSize=10;startSize=10;edgeStyle=orthogonalEdgeStyle;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="svc-rules-engine">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="250" />
+              <mxPoint x="100" y="250" />
+              <mxPoint x="100" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-regex-rules-lbl" connectable="0" parent="rel-regex-rules" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="candidate tags" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-ml-rules" edge="1" parent="1" source="svc-ml-class" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#3949AB;elbow=vertical;endSize=10;startSize=10;edgeStyle=orthogonalEdgeStyle;" target="svc-rules-engine">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="260" />
+              <mxPoint x="220" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-ml-rules-lbl" connectable="0" parent="rel-ml-rules" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="confidence scores" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-rules-meta" edge="1" parent="1" source="svc-rules-engine" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#3949AB;elbow=vertical;endSize=10;startSize=10;dashed=1;" target="svc-class-meta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-rules-meta-lbl" connectable="0" parent="rel-rules-meta" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="store classification" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint x="4" y="61" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-rules-pdp" edge="1" parent="1" source="svc-rules-engine" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#3949AB;elbow=vertical;endSize=10;startSize=10;edgeStyle=orthogonalEdgeStyle;" target="svc-pdp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="430" />
+              <mxPoint x="730" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-rules-pdp-lbl" connectable="0" parent="rel-rules-pdp" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="classified records" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-pdp-raw" edge="1" parent="1" source="svc-pdp" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#BF360C;endSize=10;startSize=10;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="layer-raw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-pdp-raw-lbl" connectable="0" parent="rel-pdp-raw" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="all records → landing" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-pdp-l1" edge="1" parent="1" source="svc-pdp" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#BF360C;endSize=10;startSize=10;exitX=1;exitY=0.65;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="layer-classified">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="332" />
+              <mxPoint x="890" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-pdp-l1-lbl" connectable="0" parent="rel-pdp-l1" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="K0/K1/K2/K3 → tagged" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-l0-l1" edge="1" parent="1" source="layer-raw" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#BF360C;endSize=10;startSize=10;" target="layer-classified" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-l0-l1-lbl" connectable="0" parent="rel-l0-l1" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="ETL: classify → tag" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-l1-l2" edge="1" parent="1" source="layer-classified" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#BF360C;endSize=10;startSize=10;" target="layer-anon" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-l1-l2-lbl" connectable="0" parent="rel-l1-l2" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="mask K0/K1 → anon" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-l2-l3" edge="1" parent="1" source="layer-anon" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#BF360C;endSize=10;startSize=10;" target="layer-analytics" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-l2-l3-lbl" connectable="0" parent="rel-l2-l3" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="OlapEngine → ClickHouse" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-meta-tagging" edge="1" parent="1" source="svc-class-meta" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#1B5E20;endSize=10;startSize=10;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="svc-tagging">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="890" />
+              <mxPoint x="210" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-meta-tagging-lbl" connectable="0" parent="rel-meta-tagging" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];" value="sync tags → DataHub" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-pdp-audit" edge="1" parent="1" source="svc-pdp" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#1B5E20;endSize=10;startSize=10;dashed=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="svc-audit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="675" y="890" />
+              <mxPoint x="440" y="890" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-pdp-audit-lbl" connectable="0" parent="rel-pdp-audit" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];" value="log decisions" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-masking-l2" edge="1" parent="1" source="svc-masking" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#1B5E20;endSize=10;startSize=10;dashed=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.75;exitY=0;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" target="layer-anon">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="900" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-masking-l2-lbl" connectable="0" parent="rel-masking-l2" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];" value="k-anonymity, diff. privacy" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-vault-layers" edge="1" parent="1" source="svc-vault" style="endArrow=blockThin;html=1;fontSize=9;fontColor=#404040;strokeWidth=1;endFill=1;strokeColor=#1B5E20;endSize=10;startSize=10;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="layer-raw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="950" />
+              <mxPoint x="1380" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-vault-layers-lbl" connectable="0" parent="rel-vault-layers" style="edgeLabel;html=1;fontSize=8;fontColor=#404040;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=none;" value="AES-256 keys for L0–L3" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="quarantine-note" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10;" value="&lt;font style=&quot;font-size: 10px&quot; color=&quot;#D32F2F&quot;&gt;&lt;b&gt;⚠ Quarantine&lt;/b&gt; — записи с confidence &lt; 0.7 → ручная разметка&lt;/font&gt;" vertex="1">
+          <mxGeometry height="20" width="340" x="580" y="370" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
